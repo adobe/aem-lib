@@ -7,6 +7,16 @@
           <div class="ablock"><p>This is a test block</p></div>
         </div>
       </div>
+      <div class="section">
+        <div>
+          <div class="fragment" data-src="/fragments/x"><div><div class="columns"><div><div>A</div><div>B</div></div></div></div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div>
+          <div class="plainblock"><div><div class="columns"><div><div>A</div><div>B</div></div></div></div></div>
+        </div>
+      </div>
     </main>
     
     <script type="module">
@@ -30,6 +40,22 @@
           expect(block.dataset.blockName).to.equal('ablock');
           expect(block.dataset.blockStatus).to.equal('initialized');
           expect(block.innerHTML).to.equal('<p>This is a test block</p>');
+        });
+
+        it('decorateBlock - inlined fragment block (data-src) is not text-wrapped', () => {
+          const block = document.querySelector('.fragment');
+          decorateBlock(block);
+
+          expect(block.dataset.blockName).to.equal('fragment');
+          expect(block.dataset.blockStatus).to.equal('initialized');
+          expect(block.innerHTML).to.equal('<div><div class="columns"><div><div>A</div><div>B</div></div></div></div>');
+        });
+
+        it('decorateBlock - block without data-src is still text-wrapped', () => {
+          const block = document.querySelector('.plainblock');
+          decorateBlock(block);
+
+          expect(block.innerHTML).to.equal('<div><div class="columns"><p><div><div>A</div><div>B</div></div></p></div></div>');
         });
       });
     </script>
