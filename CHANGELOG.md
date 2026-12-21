@@ -1,3 +1,10 @@
+# [3.2.0](https://github.com/adobe/aem-lib/compare/v3.1.11...v3.2.0) (2026-12-21)
+
+
+### Features
+
+* skip wrapTextNodes for inlined fragment blocks ([b502b08](https://github.com/adobe/aem-lib/commit/b502b08e6bb281516cdf8ef4c49c4428eba12714))
+
 ## [3.1.11](https://github.com/adobe/aem-lib/compare/v3.1.10...v3.1.11) (2026-11-28)
 
 
